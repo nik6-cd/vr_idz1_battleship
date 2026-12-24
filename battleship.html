@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Морський бій</title>
+  <style>
+    body { font-family: Arial, sans-serif; text-align: center; background: #eef3f8; }
+    #boards { display: flex; justify-content: center; gap: 40px; flex-wrap: wrap; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(10, 32px);
+      grid-gap: 2px;
+      margin: 10px auto;
+    }
+    .cell {
+      width: 32px; height: 32px;
+      line-height: 32px;
+      background: #cfe3f5;
+      font-weight: bold;
+    }
+    .ship { background: #34495e; }      /* корабель (видно тільки на полі гравця) */
+    .miss { color: #555; }              /* промах */
+    .hit  { background: #e74c3c; color: white; }  /* влучання */
+    .enemy .cell:hover { background: #a9cdeb; cursor: pointer; }
+    #status { font-size: 20px; min-height: 28px; margin: 10px; }
+    button { padding: 8px 16px; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <h2>Морський бій: гравець проти ПК</h2>
+  <div id="status"></div>
+  <div id="boards">
+    <div>
+      <h3>Ваше поле</h3>
+      <div id="playerBoard" class="grid"></div>
+    </div>
+    <div>
+      <h3>Поле ПК</h3>
+      <div id="enemyBoard" class="grid enemy"></div>
+    </div>
+  </div>
+  <button id="btnNew">Нова гра</button>
+
+  <script src="battleship.js"></script>
+</body>
+</html>
